@@ -1,0 +1,14 @@
+{
+  "C++ Main": {
+    "prefix": "main",
+    "body": [
+      "#include <iostream>",
+      "",
+      "int main() {",
+      "    ${0:std::cout << \"Hello\" << std::endl;}",
+      "    return 0;",
+      "}"
+    ],
+    "description": "main C++"
+  }
+}

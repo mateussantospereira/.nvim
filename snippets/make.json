@@ -1,0 +1,17 @@
+{
+  "Target": {
+    "prefix": "target",
+    "body": [
+      "${1:target}: ${2:deps}",
+      "\t${0:command}"
+    ],
+    "description": "Alvo Makefile"
+  },
+  "Phony": {
+    "prefix": "phony",
+    "body": [
+      ".PHONY: ${1:build} ${2:test} ${3:clean}"
+    ],
+    "description": ".PHONY"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "Model": {
+    "prefix": "model",
+    "body": [
+      "model ${1:Name} {",
+      "  id Int @id @default(autoincrement())",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Model Prisma"
+  }
+}

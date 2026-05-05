@@ -1,0 +1,21 @@
+{
+  "Resource": {
+    "prefix": "res",
+    "body": [
+      "resource \"${1:type}\" \"${2:name}\" {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Resource Terraform"
+  },
+  "Variable": {
+    "prefix": "var",
+    "body": [
+      "variable \"${1:name}\" {",
+      "  type = ${2:string}",
+      "  default = ${0:null}",
+      "}"
+    ],
+    "description": "Variable Terraform"
+  }
+}

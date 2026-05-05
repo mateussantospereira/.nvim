@@ -1,0 +1,16 @@
+{
+  "Key Value": {
+    "prefix": "kv",
+    "body": [
+      "${1:key}: ${0:value}"
+    ],
+    "description": "Par chave valor YAML"
+  },
+  "List Item": {
+    "prefix": "li",
+    "body": [
+      "- ${0:item}"
+    ],
+    "description": "Item de lista YAML"
+  }
+}

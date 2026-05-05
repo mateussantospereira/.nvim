@@ -1,0 +1,20 @@
+{
+  "JSON Object": {
+    "prefix": "obj",
+    "body": [
+      "{",
+      "  \"${1:key}\": ${0:value}",
+      "}"
+    ],
+    "description": "Objeto JSON"
+  },
+  "JSON Array": {
+    "prefix": "arr",
+    "body": [
+      "[",
+      "  ${0}",
+      "]"
+    ],
+    "description": "Array JSON"
+  }
+}

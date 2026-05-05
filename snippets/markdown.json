@@ -1,0 +1,25 @@
+{
+  "Code Block": {
+    "prefix": "code",
+    "body": [
+      "```$1",
+      "$0",
+      "```"
+    ],
+    "description": "Bloco de codigo"
+  },
+  "Link": {
+    "prefix": "link",
+    "body": [
+      "[${1:text}](${2:url})"
+    ],
+    "description": "Link markdown"
+  },
+  "Image": {
+    "prefix": "img",
+    "body": [
+      "![${1:alt}](${2:path})"
+    ],
+    "description": "Imagem markdown"
+  }
+}

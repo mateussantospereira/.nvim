@@ -1,0 +1,18 @@
+{
+  "Vue SFC": {
+    "prefix": "vue",
+    "body": [
+      "<script setup lang=\"ts\">",
+      "${1}",
+      "</script>",
+      "",
+      "<template>",
+      "  ${0}",
+      "</template>",
+      "",
+      "<style scoped>",
+      "</style>"
+    ],
+    "description": "Vue single file component"
+  }
+}

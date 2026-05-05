@@ -1,0 +1,27 @@
+{
+  "Require": {
+    "prefix": "req",
+    "body": [
+      "local ${1:mod} = require(\"${2:module}\")"
+    ],
+    "description": "require Lua"
+  },
+  "Function": {
+    "prefix": "fn",
+    "body": [
+      "local function ${1:name}(${2})",
+      "  ${0}",
+      "end"
+    ],
+    "description": "Funcao Lua"
+  },
+  "Table": {
+    "prefix": "tbl",
+    "body": [
+      "local ${1:name} = {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Tabela Lua"
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "Console Log": {
+    "prefix": "clg",
+    "body": [
+      "console.log(${1});"
+    ],
+    "description": "console.log"
+  },
+  "Function": {
+    "prefix": "fn",
+    "body": [
+      "function ${1:name}(${2}) {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Function declaration"
+  },
+  "Arrow Function": {
+    "prefix": "afn",
+    "body": [
+      "const ${1:name} = (${2}) => {",
+      "  ${0}",
+      "};"
+    ],
+    "description": "Arrow function"
+  },
+  "Import Named": {
+    "prefix": "imp",
+    "body": [
+      "import { ${1:name} } from \"${2:module}\";"
+    ],
+    "description": "Named import"
+  },
+  "Import Default": {
+    "prefix": "imd",
+    "body": [
+      "import ${1:module} from \"${2:module}\";"
+    ],
+    "description": "Default import"
+  },
+  "Export Default": {
+    "prefix": "exd",
+    "body": [
+      "export default ${1:name};"
+    ],
+    "description": "Export default"
+  },
+  "Try Catch": {
+    "prefix": "try",
+    "body": [
+      "try {",
+      "  ${1}",
+      "} catch (${2:error}) {",
+      "  console.error(${2:error});",
+      "}"
+    ],
+    "description": "Try catch"
+  },
+  "Async Function": {
+    "prefix": "asyncfn",
+    "body": [
+      "async function ${1:name}(${2}) {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Async function"
+  },
+  "Fetch JSON": {
+    "prefix": "fetch",
+    "body": [
+      "const response = await fetch(${1:url});",
+      "if (!response.ok) throw new Error(\"Request failed\");",
+      "const data = await response.json();",
+      "${0}"
+    ],
+    "description": "Fetch JSON"
+  },
+  "Add Event Listener": {
+    "prefix": "ael",
+    "body": [
+      "${1:element}.addEventListener(\"${2:click}\", (${3:event}) => {",
+      "  ${0}",
+      "});"
+    ],
+    "description": "addEventListener"
+  },
+  "Query Selector": {
+    "prefix": "qs",
+    "body": [
+      "document.querySelector(\"${1:.selector}\")"
+    ],
+    "description": "querySelector"
+  },
+  "Query Selector All": {
+    "prefix": "qsa",
+    "body": [
+      "document.querySelectorAll(\"${1:.selector}\")"
+    ],
+    "description": "querySelectorAll"
+  },
+  "Object.keys": {
+    "prefix": "okeys",
+    "body": [
+      "Object.keys(${1:obj})"
+    ],
+    "description": "Object.keys"
+  },
+  "Object.values": {
+    "prefix": "ovals",
+    "body": [
+      "Object.values(${1:obj})"
+    ],
+    "description": "Object.values"
+  },
+  "Object.entries": {
+    "prefix": "oent",
+    "body": [
+      "Object.entries(${1:obj})"
+    ],
+    "description": "Object.entries"
+  },
+  "Object.assign": {
+    "prefix": "oassign",
+    "body": [
+      "Object.assign(${1:target}, ${2:source})"
+    ],
+    "description": "Object.assign"
+  },
+  "Object.freeze": {
+    "prefix": "ofreeze",
+    "body": [
+      "Object.freeze(${1:obj})"
+    ],
+    "description": "Object.freeze"
+  },
+  "Object.fromEntries": {
+    "prefix": "ofrom",
+    "body": [
+      "Object.fromEntries(${1:entries})"
+    ],
+    "description": "Object.fromEntries"
+  },
+  "hasOwnProperty Safe": {
+    "prefix": "ohas",
+    "body": [
+      "Object.prototype.hasOwnProperty.call(${1:obj}, ${2:key})"
+    ],
+    "description": "Object.prototype.hasOwnProperty.call"
+  },
+  "For Of": {
+    "prefix": "forof",
+    "body": [
+      "for (const ${1:item} of ${2:items}) {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "for...of"
+  },
+  "Map Array": {
+    "prefix": "map",
+    "body": [
+      "${1:items}.map((${2:item}) => {",
+      "  return ${0};",
+      "});"
+    ],
+    "description": "Array.map"
+  },
+  "React Component": {
+    "prefix": "rfc",
+    "body": [
+      "export function ${1:Component}(${2:props}) {",
+      "  return (",
+      "    <div>${0}</div>",
+      "  );",
+      "}"
+    ],
+    "description": "React function component"
+  },
+  "Next Page": {
+    "prefix": "nextpage",
+    "body": [
+      "export default function ${1:Page}() {",
+      "  return (",
+      "    <main>${0}</main>",
+      "  );",
+      "}"
+    ],
+    "description": "Next.js page"
+  },
+  "Next Client Component": {
+    "prefix": "nextclient",
+    "body": [
+      "\"use client\";",
+      "",
+      "export default function ${1:Component}() {",
+      "  return (",
+      "    <div>${0}</div>",
+      "  );",
+      "}"
+    ],
+    "description": "Next.js client component"
+  },
+  "Express Route": {
+    "prefix": "route",
+    "body": [
+      "app.${1:get}(\"${2:/}\", async (req, res) => {",
+      "  ${0:res.json({ ok: true });}",
+      "});"
+    ],
+    "description": "Express route"
+  },
+  "Express Router": {
+    "prefix": "router",
+    "body": [
+      "import { Router } from \"express\";",
+      "",
+      "const router = Router();",
+      "",
+      "router.${1:get}(\"${2:/}\", async (req, res) => {",
+      "  ${0:res.json({ ok: true });}",
+      "});",
+      "",
+      "export default router;"
+    ],
+    "description": "Express router"
+  },
+  "Module Export": {
+    "prefix": "mexp",
+    "body": [
+      "module.exports = ${0};"
+    ],
+    "description": "module.exports"
+  },
+  "useEffect": {
+    "prefix": "uef",
+    "body": [
+      "useEffect(() => {",
+      "  ${1}",
+      "",
+      "  return () => {",
+      "    ${2}",
+      "  };",
+      "}, [${0}]);"
+    ],
+    "description": "React useEffect"
+  },
+  "useState": {
+    "prefix": "ust",
+    "body": [
+      "const [${1:value}, set${2:Value}] = useState(${0:null});"
+    ],
+    "description": "React useState"
+  }
+}

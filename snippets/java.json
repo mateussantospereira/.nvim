@@ -1,0 +1,46 @@
+{
+  "Java Main Class": {
+    "prefix": "main",
+    "body": [
+      "public class ${1:Main} {",
+      "    public static void main(String[] args) {",
+      "        ${0:System.out.println(\"Hello\");}",
+      "    }",
+      "}"
+    ],
+    "description": "Classe principal Java"
+  },
+  "Spring Boot App": {
+    "prefix": "spring",
+    "body": [
+      "import org.springframework.boot.SpringApplication;",
+      "import org.springframework.boot.autoconfigure.SpringBootApplication;",
+      "",
+      "@SpringBootApplication",
+      "public class ${1:Application} {",
+      "    public static void main(String[] args) {",
+      "        SpringApplication.run(${1:Application}.class, args);",
+      "    }",
+      "}"
+    ],
+    "description": "Aplicacao Spring Boot"
+  },
+  "Spring Rest Controller": {
+    "prefix": "rest",
+    "body": [
+      "import org.springframework.web.bind.annotation.GetMapping;",
+      "import org.springframework.web.bind.annotation.RequestMapping;",
+      "import org.springframework.web.bind.annotation.RestController;",
+      "",
+      "@RestController",
+      "@RequestMapping(\"${1:/api}\")",
+      "public class ${2:ExampleController} {",
+      "    @GetMapping",
+      "    public String ${3:index}() {",
+      "        return \"${0:ok}\";",
+      "    }",
+      "}"
+    ],
+    "description": "Spring REST controller"
+  }
+}

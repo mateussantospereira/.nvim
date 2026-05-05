@@ -1,0 +1,18 @@
+{
+  "ERB Output": {
+    "prefix": "erb",
+    "body": [
+      "<%= ${0} %>"
+    ],
+    "description": "ERB output"
+  },
+  "ERB Block": {
+    "prefix": "erbd",
+    "body": [
+      "<% ${1} do %>",
+      "  ${0}",
+      "<% end %>"
+    ],
+    "description": "ERB block"
+  }
+}

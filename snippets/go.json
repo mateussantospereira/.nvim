@@ -1,0 +1,33 @@
+{
+  "Go Main": {
+    "prefix": "main",
+    "body": [
+      "package main",
+      "",
+      "import \"fmt\"",
+      "",
+      "func main() {",
+      "    ${0:fmt.Println(\"hello\")}",
+      "}"
+    ],
+    "description": "main Go"
+  },
+  "if err": {
+    "prefix": "iferr",
+    "body": [
+      "if err != nil {",
+      "    ${0:return err}",
+      "}"
+    ],
+    "description": "if err != nil"
+  },
+  "HTTP Handler": {
+    "prefix": "handler",
+    "body": [
+      "func ${1:handler}(w http.ResponseWriter, r *http.Request) {",
+      "    ${0}",
+      "}"
+    ],
+    "description": "HTTP handler Go"
+  }
+}

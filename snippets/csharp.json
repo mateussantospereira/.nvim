@@ -1,0 +1,39 @@
+{
+  "Class": {
+    "prefix": "class",
+    "body": [
+      "public class ${1:Name}",
+      "{",
+      "    ${0}",
+      "}"
+    ],
+    "description": "Classe C#"
+  },
+  "Main": {
+    "prefix": "main",
+    "body": [
+      "using System;",
+      "",
+      "class Program",
+      "{",
+      "    static void Main(string[] args)",
+      "    {",
+      "        ${0:Console.WriteLine(\"Hello\");}",
+      "    }",
+      "}"
+    ],
+    "description": "Main C#"
+  },
+  "ASP.NET Minimal API": {
+    "prefix": "webapi",
+    "body": [
+      "var builder = WebApplication.CreateBuilder(args);",
+      "var app = builder.Build();",
+      "",
+      "app.MapGet(\"/\", () => \"${0:Hello World}\");",
+      "",
+      "app.Run();"
+    ],
+    "description": "ASP.NET minimal API"
+  }
+}

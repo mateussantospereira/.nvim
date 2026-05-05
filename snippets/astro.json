@@ -1,0 +1,13 @@
+{
+  "Astro Component": {
+    "prefix": "astro",
+    "body": [
+      "---",
+      "${1}",
+      "---",
+      "",
+      "${0}"
+    ],
+    "description": "Astro component"
+  }
+}

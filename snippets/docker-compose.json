@@ -1,0 +1,21 @@
+{
+  "Compose App + DB": {
+    "prefix": "compose",
+    "body": [
+      "services:",
+      "  app:",
+      "    build: .",
+      "    ports:",
+      "      - \"${1:3000}:3000\"",
+      "    depends_on:",
+      "      - db",
+      "  db:",
+      "    image: postgres:${2:16}",
+      "    environment:",
+      "      POSTGRES_USER: ${3:postgres}",
+      "      POSTGRES_PASSWORD: ${4:postgres}",
+      "      POSTGRES_DB: ${5:app}"
+    ],
+    "description": "Docker Compose app e banco"
+  }
+}

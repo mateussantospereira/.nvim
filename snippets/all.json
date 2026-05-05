@@ -1,0 +1,16 @@
+{
+  "Todo Comment": {
+    "prefix": "todo",
+    "body": [
+      "TODO: ${1}"
+    ],
+    "description": "TODO comment"
+  },
+  "Fixme Comment": {
+    "prefix": "fixme",
+    "body": [
+      "FIXME: ${1}"
+    ],
+    "description": "FIXME comment"
+  }
+}

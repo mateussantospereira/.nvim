@@ -1,0 +1,48 @@
+{
+  "PHP Tag": {
+    "prefix": "php",
+    "body": [
+      "<?php",
+      "",
+      "${0}"
+    ],
+    "description": "Abertura PHP"
+  },
+  "foreach": {
+    "prefix": "foreach",
+    "body": [
+      "foreach (${1:$items} as ${2:$item}) {",
+      "    ${0}",
+      "}"
+    ],
+    "description": "foreach PHP"
+  },
+  "Laravel Route": {
+    "prefix": "lroute",
+    "body": [
+      "Route::${1:get}(\"${2:/}\", function () {",
+      "    ${0:return response()->json(['ok' => true]);}",
+      "});"
+    ],
+    "description": "Rota Laravel"
+  },
+  "Laravel Controller": {
+    "prefix": "lctrl",
+    "body": [
+      "<?php",
+      "",
+      "namespace App\\\\Http\\\\Controllers;",
+      "",
+      "use Illuminate\\\\Http\\\\Request;",
+      "",
+      "class ${1:ExampleController} extends Controller",
+      "{",
+      "    public function ${2:index}(Request $request)",
+      "    {",
+      "        ${0:return response()->json([]);}",
+      "    }",
+      "}"
+    ],
+    "description": "Controller Laravel"
+  }
+}

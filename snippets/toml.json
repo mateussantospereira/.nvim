@@ -1,0 +1,17 @@
+{
+  "TOML Section": {
+    "prefix": "sec",
+    "body": [
+      "[${1:section}]",
+      "${0}"
+    ],
+    "description": "TOML section"
+  },
+  "Key Value": {
+    "prefix": "kv",
+    "body": [
+      "${1:key} = \"${0:value}\""
+    ],
+    "description": "TOML key value"
+  }
+}

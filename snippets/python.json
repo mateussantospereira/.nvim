@@ -1,0 +1,61 @@
+{
+  "if __name__ == '__main__'": {
+    "prefix": "main",
+    "body": [
+      "if __name__ == '__main__':",
+      "    ${0}"
+    ],
+    "description": "Entry point Python"
+  },
+  "def": {
+    "prefix": "def",
+    "body": [
+      "def ${1:name}(${2}):",
+      "    ${0:pass}"
+    ],
+    "description": "Function Python"
+  },
+  "class": {
+    "prefix": "class",
+    "body": [
+      "class ${1:Name}:",
+      "    def __init__(self, ${2}):",
+      "        ${0:pass}"
+    ],
+    "description": "Class Python"
+  },
+  "FastAPI App": {
+    "prefix": "fastapi",
+    "body": [
+      "from fastapi import FastAPI",
+      "",
+      "app = FastAPI()",
+      "",
+      "@app.get(\"/\")",
+      "async def root():",
+      "    return {\"message\": \"${0:ok}\"}"
+    ],
+    "description": "Aplicacao FastAPI"
+  },
+  "Django View": {
+    "prefix": "djview",
+    "body": [
+      "from django.http import JsonResponse",
+      "",
+      "def ${1:view_name}(request):",
+      "    return JsonResponse({\"${2:message}\": \"${0:ok}\"})"
+    ],
+    "description": "View Django"
+  },
+  "Dataclass": {
+    "prefix": "dc",
+    "body": [
+      "from dataclasses import dataclass",
+      "",
+      "@dataclass",
+      "class ${1:Name}:",
+      "    ${0:field}: ${2:str}"
+    ],
+    "description": "dataclass Python"
+  }
+}

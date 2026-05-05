@@ -1,0 +1,29 @@
+{
+  "Query": {
+    "prefix": "query",
+    "body": [
+      "query ${1:Name} {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Query GraphQL"
+  },
+  "Mutation": {
+    "prefix": "mutation",
+    "body": [
+      "mutation ${1:Name} {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Mutation GraphQL"
+  },
+  "Fragment": {
+    "prefix": "fragment",
+    "body": [
+      "fragment ${1:Name} on ${2:Type} {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Fragment GraphQL"
+  }
+}

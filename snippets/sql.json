@@ -1,0 +1,27 @@
+{
+  "Select All": {
+    "prefix": "sel",
+    "body": [
+      "SELECT *",
+      "FROM ${1:table};"
+    ],
+    "description": "SELECT basico"
+  },
+  "Insert": {
+    "prefix": "ins",
+    "body": [
+      "INSERT INTO ${1:table} (${2:columns})",
+      "VALUES (${0:values});"
+    ],
+    "description": "INSERT basico"
+  },
+  "Update": {
+    "prefix": "upd",
+    "body": [
+      "UPDATE ${1:table}",
+      "SET ${2:column} = ${3:value}",
+      "WHERE ${0:id} = ${4:value};"
+    ],
+    "description": "UPDATE basico"
+  }
+}

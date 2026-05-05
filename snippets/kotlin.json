@@ -1,0 +1,20 @@
+{
+  "Main": {
+    "prefix": "main",
+    "body": [
+      "fun main() {",
+      "    ${0:println(\"Hello\")}",
+      "}"
+    ],
+    "description": "Main Kotlin"
+  },
+  "Data Class": {
+    "prefix": "data",
+    "body": [
+      "data class ${1:Name}(",
+      "    val ${2:id}: ${3:Int}",
+      ")"
+    ],
+    "description": "Data class Kotlin"
+  }
+}

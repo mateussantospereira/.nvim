@@ -1,0 +1,20 @@
+{
+  "Module": {
+    "prefix": "mod",
+    "body": [
+      "defmodule ${1:Name} do",
+      "  ${0}",
+      "end"
+    ],
+    "description": "Modulo Elixir"
+  },
+  "Function": {
+    "prefix": "def",
+    "body": [
+      "def ${1:name}(${2}) do",
+      "  ${0}",
+      "end"
+    ],
+    "description": "Funcao Elixir"
+  }
+}

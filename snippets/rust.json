@@ -1,0 +1,38 @@
+{
+  "Rust Main": {
+    "prefix": "main",
+    "body": [
+      "fn main() {",
+      "    ${0:println!(\"hello\");}",
+      "}"
+    ],
+    "description": "main Rust"
+  },
+  "println!": {
+    "prefix": "pl",
+    "body": [
+      "println!(\"${1}\");"
+    ],
+    "description": "println!"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Name} {",
+      "    ${0:field}: ${2:String},",
+      "}"
+    ],
+    "description": "Struct Rust"
+  },
+  "Impl": {
+    "prefix": "impl",
+    "body": [
+      "impl ${1:Name} {",
+      "    fn ${2:new}(${3}) -> Self {",
+      "        ${0:Self { }}",
+      "    }",
+      "}"
+    ],
+    "description": "Impl Rust"
+  }
+}

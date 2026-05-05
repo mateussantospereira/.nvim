@@ -1,0 +1,13 @@
+{
+  "Zig Main": {
+    "prefix": "main",
+    "body": [
+      "const std = @import(\"std\");",
+      "",
+      "pub fn main() !void {",
+      "    ${0}",
+      "}"
+    ],
+    "description": "main Zig"
+  }
+}

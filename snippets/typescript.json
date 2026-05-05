@@ -1,0 +1,135 @@
+{
+  "Type Alias": {
+    "prefix": "type",
+    "body": [
+      "type ${1:Name} = {",
+      "  ${0}",
+      "};"
+    ],
+    "description": "Type alias"
+  },
+  "Interface": {
+    "prefix": "iface",
+    "body": [
+      "interface ${1:Name} {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Interface"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Name} {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Enum"
+  },
+  "Generic Function": {
+    "prefix": "gfn",
+    "body": [
+      "function ${1:name}<${2:T}>(${3:value}: ${2:T}) {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Generic function"
+  },
+  "Typed Arrow Function": {
+    "prefix": "tafn",
+    "body": [
+      "const ${1:name} = (${2}: ${3:type}): ${4:void} => {",
+      "  ${0}",
+      "};"
+    ],
+    "description": "Typed arrow function"
+  },
+  "Async Typed Function": {
+    "prefix": "asyncfn",
+    "body": [
+      "async function ${1:name}(${2}: ${3:type}): Promise<${4:void}> {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Async typed function"
+  },
+  "Fetch JSON": {
+    "prefix": "fetch",
+    "body": [
+      "const response = await fetch(${1:url});",
+      "if (!response.ok) throw new Error(\"Request failed\");",
+      "const data = (await response.json()) as ${2:Type};",
+      "${0}"
+    ],
+    "description": "Fetch JSON tipado"
+  },
+  "Object.keys": {
+    "prefix": "okeys",
+    "body": [
+      "Object.keys(${1:obj}) as Array<keyof typeof ${1:obj}>"
+    ],
+    "description": "Object.keys tipado"
+  },
+  "Promise Type": {
+    "prefix": "prom",
+    "body": [
+      "Promise<${1:void}>"
+    ],
+    "description": "Promise type"
+  },
+  "React Props Component": {
+    "prefix": "rfcp",
+    "body": [
+      "type ${1:Component}Props = {",
+      "  ${2}",
+      "};",
+      "",
+      "export function ${1:Component}(props: ${1:Component}Props) {",
+      "  return (",
+      "    <div>${0}</div>",
+      "  );",
+      "}"
+    ],
+    "description": "React component com props"
+  },
+  "Next Page": {
+    "prefix": "nextpage",
+    "body": [
+      "export default function ${1:Page}() {",
+      "  return (",
+      "    <main>${0}</main>",
+      "  );",
+      "}"
+    ],
+    "description": "Next.js page"
+  },
+  "Next Client Component": {
+    "prefix": "nextclient",
+    "body": [
+      "\"use client\";",
+      "",
+      "export default function ${1:Component}() {",
+      "  return (",
+      "    <div>${0}</div>",
+      "  );",
+      "}"
+    ],
+    "description": "Next.js client component"
+  },
+  "Express Route": {
+    "prefix": "route",
+    "body": [
+      "app.${1:get}(\"${2:/}\", async (req, res) => {",
+      "  ${0:res.json({ ok: true });}",
+      "});"
+    ],
+    "description": "Express route"
+  },
+  "useState Typed": {
+    "prefix": "ust",
+    "body": [
+      "const [${1:value}, set${2:Value}] = useState<${3:type}>(${0});"
+    ],
+    "description": "useState tipado"
+  }
+}

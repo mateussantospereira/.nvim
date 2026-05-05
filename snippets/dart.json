@@ -1,0 +1,20 @@
+{
+  "Main": {
+    "prefix": "main",
+    "body": [
+      "void main() {",
+      "  ${0:print('Hello');}",
+      "}"
+    ],
+    "description": "Main Dart"
+  },
+  "Class": {
+    "prefix": "class",
+    "body": [
+      "class ${1:Name} {",
+      "  ${0}",
+      "}"
+    ],
+    "description": "Classe Dart"
+  }
+}

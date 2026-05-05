@@ -1,0 +1,54 @@
+{
+  "HTML5 Boilerplate": {
+    "prefix": "!",
+    "body": [
+      "<!DOCTYPE html>",
+      "<html lang=\"${1:pt-BR}\">",
+      "<head>",
+      "  <meta charset=\"UTF-8\">",
+      "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "  <title>${2:Document}</title>",
+      "</head>",
+      "<body>",
+      "  ${0}",
+      "</body>",
+      "</html>"
+    ],
+    "description": "Estrutura HTML5 completa"
+  },
+  "Link CSS": {
+    "prefix": "css",
+    "body": [
+      "<link rel=\"stylesheet\" href=\"${1:style.css}\">"
+    ],
+    "description": "Importa arquivo CSS"
+  },
+  "Script JS": {
+    "prefix": "js",
+    "body": [
+      "<script src=\"${1:main.js}\"></script>"
+    ],
+    "description": "Importa arquivo JavaScript"
+  },
+  "Script Module": {
+    "prefix": "module",
+    "body": [
+      "<script type=\"module\" src=\"${1:main.js}\"></script>"
+    ],
+    "description": "Importa modulo JavaScript"
+  },
+  "Div Class": {
+    "prefix": "divc",
+    "body": [
+      "<div class=\"${1:container}\">${0}</div>"
+    ],
+    "description": "Div com classe"
+  },
+  "HTML Comment": {
+    "prefix": "com",
+    "body": [
+      "<!-- ${1:comment} -->"
+    ],
+    "description": "Comentario HTML"
+  }
+}

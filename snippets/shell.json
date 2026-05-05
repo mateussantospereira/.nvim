@@ -1,0 +1,22 @@
+{
+  "Shebang": {
+    "prefix": "sh",
+    "body": [
+      "#!/usr/bin/env bash",
+      "",
+      "set -euo pipefail",
+      "",
+      "${0}"
+    ],
+    "description": "Script shell"
+  },
+  "for": {
+    "prefix": "for",
+    "body": [
+      "for ${1:item} in ${2:list}; do",
+      "  ${0}",
+      "done"
+    ],
+    "description": "for shell"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "Svelte Component": {
+    "prefix": "svelte",
+    "body": [
+      "<script lang=\"ts\">",
+      "  ${1}",
+      "</script>",
+      "",
+      "${0}",
+      "",
+      "<style>",
+      "</style>"
+    ],
+    "description": "Svelte component"
+  }
+}

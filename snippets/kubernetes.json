@@ -1,0 +1,43 @@
+{
+  "Deployment": {
+    "prefix": "deploy",
+    "body": [
+      "apiVersion: apps/v1",
+      "kind: Deployment",
+      "metadata:",
+      "  name: ${1:app}",
+      "spec:",
+      "  replicas: ${2:1}",
+      "  selector:",
+      "    matchLabels:",
+      "      app: ${1:app}",
+      "  template:",
+      "    metadata:",
+      "      labels:",
+      "        app: ${1:app}",
+      "    spec:",
+      "      containers:",
+      "        - name: ${1:app}",
+      "          image: ${3:image:latest}",
+      "          ports:",
+      "            - containerPort: ${4:3000}"
+    ],
+    "description": "Kubernetes Deployment"
+  },
+  "Service": {
+    "prefix": "svc",
+    "body": [
+      "apiVersion: v1",
+      "kind: Service",
+      "metadata:",
+      "  name: ${1:app}",
+      "spec:",
+      "  selector:",
+      "    app: ${1:app}",
+      "  ports:",
+      "    - port: ${2:80}",
+      "      targetPort: ${3:3000}"
+    ],
+    "description": "Kubernetes Service"
+  }
+}

@@ -1,59 +1,236 @@
--- Autocompletion system
-
 return {
-  "hrsh7th/nvim-cmp",
+  "saghen/blink.cmp",
+  version = "1.*",
   dependencies = {
-    "hrsh7th/cmp-nvim-lsp", -- LSP source for nvim-cmp
-    "hrsh7th/cmp-buffer",   -- Sugere palavras do arquivo atual
-    "hrsh7th/cmp-path",     -- Sugere caminhos de arquivos/pastas
-    "L3MON4D3/LuaSnip",     -- Engine de Snippets (necessário para o cmp)
-    "saadparwaiz1/cmp_luasnip",
-    "rafamadriz/friendly-snippets", -- Snippets prontos tipo VS Code
+    "rafamadriz/friendly-snippets",
   },
-  config = function()
-    local cmp = require("cmp")
-    local luasnip = require("luasnip")
-
-    -- Carrega os snippets do friendly-snippets
-    require("luasnip.loaders.from_vscode").lazy_load()
-
-    cmp.setup({
-      snippet = {
-        expand = function(args)
-          luasnip.lsp_expand(args.body)
-        end,
+  opts = {
+    keymap = {
+      preset = "none",
+      ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
+      ["<C-e>"] = { "hide", "fallback" },
+      ["<CR>"] = { "accept", "fallback" },
+      ["<Up>"] = { "select_prev", "fallback" },
+      ["<Down>"] = { "select_next", "fallback" },
+      ["<C-p>"] = { "select_prev", "fallback_to_mappings" },
+      ["<C-n>"] = { "select_next", "fallback_to_mappings" },
+      ["<Tab>"] = { "snippet_forward", "fallback" },
+      ["<S-Tab>"] = { "snippet_backward", "fallback" },
+      ["<C-b>"] = { "scroll_documentation_up", "fallback" },
+      ["<C-f>"] = { "scroll_documentation_down", "fallback" },
+    },
+    appearance = {
+      nerd_font_variant = "mono",
+    },
+    completion = {
+      list = {
+        selection = {
+          preselect = true,
+          auto_insert = false,
+        },
       },
-      mapping = cmp.mapping.preset.insert({
-        ["<C-Space>"] = cmp.mapping.complete(), -- Força abrir o menu
-        ["<CR>"] = cmp.mapping.confirm({ select = true }), -- Enter aceita a sugestão
-        ["<Tab>"] = cmp.mapping(function(fallback)
-          if cmp.visible() then
-            cmp.select_next_item()
-          else
-            fallback() -- Isso permite que o tabout.nvim ou o Tab normal funcione
-          end
-        end, { "i", "s" }),
-        ["<S-Tab>"] = cmp.mapping(function(fallback)
-          if cmp.visible() then
-            cmp.select_prev_item()
-          else
-            fallback()
-          end
-        end, { "i", "s" }),
-      }),
-      sources = cmp.config.sources({
-        { name = "nvim_lsp" }, -- Se você tiver LSP (em breve)
-        { name = "luasnip" },  -- Sugere snippets
-      }, {
-        { name = "buffer" },   -- AQUI está o que você quer: palavras do arquivo!
-        { name = "path" },     -- Caminhos de arquivos
-      }),
-    })
-
-    -- Integração com o nvim-autopairs
-    local ok, cmp_autopairs = pcall(require, "nvim-autopairs.completion.cmp")
-    if ok then
-        cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done())
-    end
-  end,
+      documentation = { auto_show = false },
+      ghost_text = { enabled = true },
+    },
+    signature = { enabled = false },
+    snippets = {
+      preset = "default",
+    },
+    sources = {
+      default = { "snippets", "path", "buffer" },
+      per_filetype = {
+        python = { "snippets", "omni", "path", "buffer" },
+        javascript = { "snippets", "omni", "buffer", "path" },
+        javascriptreact = { "snippets", "omni", "buffer", "path" },
+        typescript = { "snippets", "omni", "buffer", "path" },
+        typescriptreact = { "snippets", "omni", "buffer", "path" },
+        html = { "snippets", "omni", "buffer", "path" },
+        css = { "snippets", "omni", "buffer", "path" },
+        scss = { "snippets", "omni", "buffer", "path" },
+        sass = { "snippets", "omni", "buffer", "path" },
+        less = { "snippets", "omni", "buffer", "path" },
+        php = { "snippets", "omni", "path", "buffer" },
+        ruby = { "snippets", "omni", "path", "buffer" },
+        c = { "snippets", "omni", "path", "buffer" },
+        cpp = { "snippets", "omni", "path", "buffer" },
+        xml = { "snippets", "omni", "path", "buffer" },
+        lua = { "snippets", "path", "buffer" },
+        json = { "snippets", "path", "buffer" },
+        yaml = { "snippets", "path", "buffer" },
+        markdown = { "snippets", "path", "buffer" },
+        go = { "snippets", "path", "buffer" },
+        rust = { "snippets", "path", "buffer" },
+        java = { "snippets", "path", "buffer" },
+        sh = { "snippets", "path", "buffer" },
+        bash = { "snippets", "path", "buffer" },
+        zsh = { "snippets", "path", "buffer" },
+        sql = { "snippets", "path", "buffer" },
+        vue = { "snippets", "path", "buffer" },
+        svelte = { "snippets", "path", "buffer" },
+        astro = { "snippets", "path", "buffer" },
+        prisma = { "snippets", "path", "buffer" },
+        graphql = { "snippets", "path", "buffer" },
+        toml = { "snippets", "path", "buffer" },
+        dockerfile = { "snippets", "path", "buffer" },
+      },
+      providers = {
+        snippets = {
+          score_offset = 100,
+          opts = {
+            friendly_snippets = true,
+            extended_filetypes = {
+              astro = { "html", "javascript", "typescript", "css" },
+              c = { "cpp" },
+              cpp = { "c", "unreal" },
+              markdown = { "jekyll" },
+              elixir = { "eelixir", "heex" },
+              eruby = { "html", "ruby" },
+              graphql = { "javascript", "typescript", "javascriptreact", "typescriptreact" },
+              java = { "javadoc" },
+              javascript = { "javascriptreact", "html", "css", "jsdoc" },
+              javascriptreact = { "javascript", "html", "css", "jsdoc" },
+              typescript = { "typescriptreact", "javascript", "html", "css", "tsdoc" },
+              typescriptreact = { "typescript", "javascript", "html", "css", "tsdoc" },
+              php = { "phpdoc" },
+              prisma = { "javascript", "typescript", "sql" },
+              sh = { "shelldoc" },
+              terraform = { "hcl" },
+              vue = { "html", "javascript", "typescript", "css" },
+              svelte = { "html", "javascript", "typescript", "css" },
+              css = { "scss", "sass", "less" },
+              scss = { "css" },
+              sass = { "css" },
+              less = { "css" },
+              templ = { "html" },
+              json = { "javascript" },
+              zsh = { "sh", "bash" },
+            },
+          },
+        },
+        omni = {
+          score_offset = 40,
+        },
+        path = {
+          score_offset = 5,
+        },
+        buffer = {
+          score_offset = -5,
+        },
+      },
+      per_filetype_providers = {
+        html = {
+          snippets = { score_offset = 150 },
+          omni = { score_offset = 110 },
+          buffer = { score_offset = -10 },
+          path = { score_offset = -20 },
+        },
+        css = {
+          snippets = { score_offset = 145 },
+          omni = { score_offset = 110 },
+          buffer = { score_offset = -10 },
+          path = { score_offset = -20 },
+        },
+        scss = {
+          snippets = { score_offset = 120 },
+          omni = { score_offset = 90 },
+          buffer = { score_offset = 0 },
+          path = { score_offset = -5 },
+        },
+        sass = {
+          snippets = { score_offset = 120 },
+          omni = { score_offset = 90 },
+          buffer = { score_offset = 0 },
+          path = { score_offset = -5 },
+        },
+        less = {
+          snippets = { score_offset = 120 },
+          omni = { score_offset = 90 },
+          buffer = { score_offset = 0 },
+          path = { score_offset = -5 },
+        },
+        javascript = {
+          snippets = { score_offset = 150 },
+          omni = { score_offset = 75 },
+          buffer = { score_offset = -5 },
+          path = { score_offset = -15 },
+        },
+        javascriptreact = {
+          snippets = { score_offset = 155 },
+          omni = { score_offset = 80 },
+          buffer = { score_offset = -5 },
+          path = { score_offset = -15 },
+        },
+        typescript = {
+          snippets = { score_offset = 150 },
+          omni = { score_offset = 75 },
+          buffer = { score_offset = -5 },
+          path = { score_offset = -15 },
+        },
+        typescriptreact = {
+          snippets = { score_offset = 155 },
+          omni = { score_offset = 80 },
+          buffer = { score_offset = -5 },
+          path = { score_offset = -15 },
+        },
+        python = {
+          snippets = { score_offset = 120 },
+          omni = { score_offset = 80 },
+          path = { score_offset = 10 },
+          buffer = { score_offset = -10 },
+        },
+        php = {
+          snippets = { score_offset = 120 },
+          omni = { score_offset = 80 },
+          path = { score_offset = 10 },
+          buffer = { score_offset = -10 },
+        },
+        ruby = {
+          snippets = { score_offset = 120 },
+          omni = { score_offset = 80 },
+          path = { score_offset = 10 },
+          buffer = { score_offset = -10 },
+        },
+        xml = {
+          snippets = { score_offset = 120 },
+          omni = { score_offset = 85 },
+          buffer = { score_offset = 0 },
+          path = { score_offset = -5 },
+        },
+        markdown = {
+          snippets = { score_offset = 110 },
+          path = { score_offset = 35 },
+          buffer = { score_offset = 5 },
+        },
+        yaml = {
+          snippets = { score_offset = 110 },
+          path = { score_offset = 35 },
+          buffer = { score_offset = 0 },
+        },
+        sh = {
+          snippets = { score_offset = 115 },
+          path = { score_offset = 25 },
+          buffer = { score_offset = 0 },
+        },
+        bash = {
+          snippets = { score_offset = 115 },
+          path = { score_offset = 25 },
+          buffer = { score_offset = 0 },
+        },
+        zsh = {
+          snippets = { score_offset = 115 },
+          path = { score_offset = 25 },
+          buffer = { score_offset = 0 },
+        },
+        json = {
+          snippets = { score_offset = 115 },
+          path = { score_offset = 15 },
+          buffer = { score_offset = -5 },
+        },
+      },
+    },
+    fuzzy = {
+      implementation = "lua",
+    },
+  },
+  opts_extend = { "sources.default" },
 }
